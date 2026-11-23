@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.124.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.125.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.124.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.125.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -16,10 +16,15 @@ import Foundation
 public struct InfraenvDescribeRequest: Codable, Hashable, Sendable {
     /// The `.infraenv` file's text.
     public var source: String
+    /// Substitutions laid over the file's `[vars]` and `[vars.<environment>]`,
+    /// like the CLI's `--var`.
+    public var vars: [String: String]?
 
     public init(
-        source: String
+        source: String,
+        vars: [String: String]? = nil
     ) {
         self.source = source
+        self.vars = vars
     }
 }

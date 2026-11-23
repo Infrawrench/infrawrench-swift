@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.124.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.125.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.124.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.125.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -14,9 +14,17 @@
 import Foundation
 
 public struct InfraenvResourceDescription: Codable, Hashable, Sendable {
-    public var resourceId: String
+    /// client-core `infraenvReferenceKey` of the expanded reference: how an
+    /// editor matches a row to its description.
+    public var ref: String
+    /// The resource named by id, or the one a by-name reference found.
+    public var resourceId: String?
+    public var match: InfraenvResourceMatch?
+    /// For a by-name reference, how many resources matched; only 1 resolves.
+    public var matches: Int?
     public var output: String
-    /// False when the organization has no such resource (deleted, or a typo).
+    /// False when the organization has no such resource (deleted, a typo, or a
+    /// name that matches several).
     public var found: Bool
     public var displayName: String?
     public var pluginId: String?
@@ -31,7 +39,10 @@ public struct InfraenvResourceDescription: Codable, Hashable, Sendable {
     public var sensitive: Bool
 
     public init(
-        resourceId: String,
+        ref: String,
+        resourceId: String? = nil,
+        match: InfraenvResourceMatch? = nil,
+        matches: Int? = nil,
         output: String,
         found: Bool,
         displayName: String? = nil,
@@ -45,7 +56,10 @@ public struct InfraenvResourceDescription: Codable, Hashable, Sendable {
         outputKnown: Bool,
         sensitive: Bool
     ) {
+        self.ref = ref
         self.resourceId = resourceId
+        self.match = match
+        self.matches = matches
         self.output = output
         self.found = found
         self.displayName = displayName

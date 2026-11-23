@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.124.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.125.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.124.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.125.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -59,6 +59,9 @@ public struct ResourceDetail: Codable, Hashable, Sendable {
     /// The type flags a field as the schedule it runs on, so a heartbeat can
     /// watch it.
     public var hasSchedule: Bool?
+    /// The type declares a usage with a limit, so the resource has a capacity
+    /// runway (`GET /api/org/{orgId}/quotas/runway/resource`).
+    public var hasCapacityRunway: Bool?
 
     public init(
         detailSchema: JsonObject,
@@ -100,7 +103,8 @@ public struct ResourceDetail: Codable, Hashable, Sendable {
         storageBucketName: String,
         supportsMetrics: Bool,
         schedulable: Bool,
-        hasSchedule: Bool? = nil
+        hasSchedule: Bool? = nil,
+        hasCapacityRunway: Bool? = nil
     ) {
         self.detailSchema = detailSchema
         self.childResources = childResources
@@ -142,5 +146,6 @@ public struct ResourceDetail: Codable, Hashable, Sendable {
         self.supportsMetrics = supportsMetrics
         self.schedulable = schedulable
         self.hasSchedule = hasSchedule
+        self.hasCapacityRunway = hasCapacityRunway
     }
 }

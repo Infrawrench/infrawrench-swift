@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.124.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.125.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.124.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.125.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -463,6 +463,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case file
     case fileSearchDocument
     case fileSearchStore
+    case filestoreInstance
     case filesystem
     case fineTune
     case fineTuningJob
@@ -1701,6 +1702,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "file": self = .file
         case "file-search-document": self = .fileSearchDocument
         case "file-search-store": self = .fileSearchStore
+        case "filestore-instance": self = .filestoreInstance
         case "filesystem": self = .filesystem
         case "fine-tune": self = .fineTune
         case "fine-tuning-job": self = .fineTuningJob
@@ -2939,6 +2941,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .file: return "file"
         case .fileSearchDocument: return "file-search-document"
         case .fileSearchStore: return "file-search-store"
+        case .filestoreInstance: return "filestore-instance"
         case .filesystem: return "filesystem"
         case .fineTune: return "fine-tune"
         case .fineTuningJob: return "fine-tuning-job"
@@ -4177,6 +4180,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .file,
         .fileSearchDocument,
         .fileSearchStore,
+        .filestoreInstance,
         .filesystem,
         .fineTune,
         .fineTuningJob,
