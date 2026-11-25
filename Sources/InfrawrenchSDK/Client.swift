@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.125.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.126.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.125.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.126.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -208,6 +208,8 @@ public final class APIV1Client: Sendable {
     public let msteams: MsteamsNamespace
     /// `client.networkFlows`
     public let networkFlows: NetworkFlowsNamespace
+    /// `client.offboardings`
+    public let offboardings: OffboardingsNamespace
     /// `client.onCall`
     public let onCall: OnCallNamespace
     /// `client.orgs`
@@ -413,6 +415,7 @@ public final class APIV1Client: Sendable {
         self.moment = MomentNamespace(transport: transport)
         self.msteams = MsteamsNamespace(transport: transport)
         self.networkFlows = NetworkFlowsNamespace(transport: transport)
+        self.offboardings = OffboardingsNamespace(transport: transport)
         self.onCall = OnCallNamespace(transport: transport)
         self.orgs = OrgsNamespace(transport: transport)
         self.orphans = OrphansNamespace(transport: transport)

@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.125.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.126.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.125.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.126.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -35,6 +35,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
         case compliance
         case accessReview
         case jitAccess
+        case offboarding
         case backups
         case home
         case wallboard
@@ -89,6 +90,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
             case "compliance": self = .compliance
             case "access-review": self = .accessReview
             case "jit-access": self = .jitAccess
+            case "offboarding": self = .offboarding
             case "backups": self = .backups
             case "home": self = .home
             case "wallboard": self = .wallboard
@@ -143,6 +145,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
             case .compliance: return "compliance"
             case .accessReview: return "access-review"
             case .jitAccess: return "jit-access"
+            case .offboarding: return "offboarding"
             case .backups: return "backups"
             case .home: return "home"
             case .wallboard: return "wallboard"
@@ -197,6 +200,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
             .compliance,
             .accessReview,
             .jitAccess,
+            .offboarding,
             .backups,
             .home,
             .wallboard,
@@ -298,6 +302,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
     public var canvasId: String?
     public var estimateId: String?
     public var sloId: String?
+    public var offboardingId: String?
     public var runId: String?
     public var serviceId: String?
     public var view: View?
@@ -318,6 +323,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
         canvasId: String? = nil,
         estimateId: String? = nil,
         sloId: String? = nil,
+        offboardingId: String? = nil,
         runId: String? = nil,
         serviceId: String? = nil,
         view: View? = nil,
@@ -337,6 +343,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
         self.canvasId = canvasId
         self.estimateId = estimateId
         self.sloId = sloId
+        self.offboardingId = offboardingId
         self.runId = runId
         self.serviceId = serviceId
         self.view = view
