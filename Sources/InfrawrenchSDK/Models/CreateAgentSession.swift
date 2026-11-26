@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.132.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.133.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.132.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.133.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -26,6 +26,7 @@ public struct CreateAgentSession: Codable, Hashable, Sendable {
     }
 
     public var repo: String?
+    public var gitWork: AgentGitWork?
     public var projectName: String?
     public var workspaceName: String?
     public var settings: AgentSettings
@@ -38,12 +39,14 @@ public struct CreateAgentSession: Codable, Hashable, Sendable {
 
     public init(
         repo: String? = nil,
+        gitWork: AgentGitWork? = nil,
         projectName: String? = nil,
         workspaceName: String? = nil,
         settings: AgentSettings,
         nibbletsLink: NibbletsLink? = nil
     ) {
         self.repo = repo
+        self.gitWork = gitWork
         self.projectName = projectName
         self.workspaceName = workspaceName
         self.settings = settings
