@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.126.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.131.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.126.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.131.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -19,18 +19,24 @@ public struct MeResponse: Codable, Hashable, Sendable {
     public var role: RoleSummary?
     public var permissions: [Permission]
     public var costVisibility: CostVisibilitySummary?
+    /// Whether the organisation has Git (git.infrawrench.com) turned on. While it
+    /// is false, the `git:` permissions grant nothing and the Git routes answer
+    /// 404. Absent means on.
+    public var gitEnabled: Bool?
 
     public init(
         userId: String,
         email: String,
         role: RoleSummary? = nil,
         permissions: [Permission],
-        costVisibility: CostVisibilitySummary? = nil
+        costVisibility: CostVisibilitySummary? = nil,
+        gitEnabled: Bool? = nil
     ) {
         self.userId = userId
         self.email = email
         self.role = role
         self.permissions = permissions
         self.costVisibility = costVisibility
+        self.gitEnabled = gitEnabled
     }
 }

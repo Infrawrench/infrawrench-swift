@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.126.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.131.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.126.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.131.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -52,7 +52,8 @@ public struct CiStartRun: Codable, Hashable, Sendable {
     }
 
     /// The GitHub App installation of the account that runs CI for the
-    /// repository.
+    /// repository, or `0` for a repository on git.infrawrench.com, as `GET
+    /// /ci/manual` lists it.
     public var installationId: Int
     /// `owner/name`.
     public var repoFullName: String

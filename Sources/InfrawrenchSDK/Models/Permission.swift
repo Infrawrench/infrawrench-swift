@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.126.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.131.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.126.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.131.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -47,6 +47,9 @@ public enum Permission: RawRepresentable, Codable, Hashable, Sendable, Parameter
     case ciWrite
     case ciApprove
     case ciAccessWrite
+    case gitRead
+    case gitWrite
+    case gitAdmin
     case incidentsRead
     case incidentsWrite
     case tagPolicyOverride
@@ -124,6 +127,9 @@ public enum Permission: RawRepresentable, Codable, Hashable, Sendable, Parameter
         case "ci:write": self = .ciWrite
         case "ci:approve": self = .ciApprove
         case "ci-access:write": self = .ciAccessWrite
+        case "git:read": self = .gitRead
+        case "git:write": self = .gitWrite
+        case "git:admin": self = .gitAdmin
         case "incidents:read": self = .incidentsRead
         case "incidents:write": self = .incidentsWrite
         case "tag-policy:override": self = .tagPolicyOverride
@@ -201,6 +207,9 @@ public enum Permission: RawRepresentable, Codable, Hashable, Sendable, Parameter
         case .ciWrite: return "ci:write"
         case .ciApprove: return "ci:approve"
         case .ciAccessWrite: return "ci-access:write"
+        case .gitRead: return "git:read"
+        case .gitWrite: return "git:write"
+        case .gitAdmin: return "git:admin"
         case .incidentsRead: return "incidents:read"
         case .incidentsWrite: return "incidents:write"
         case .tagPolicyOverride: return "tag-policy:override"
@@ -278,6 +287,9 @@ public enum Permission: RawRepresentable, Codable, Hashable, Sendable, Parameter
         .ciWrite,
         .ciApprove,
         .ciAccessWrite,
+        .gitRead,
+        .gitWrite,
+        .gitAdmin,
         .incidentsRead,
         .incidentsWrite,
         .tagPolicyOverride,

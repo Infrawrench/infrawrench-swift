@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.126.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.131.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.126.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.131.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -209,6 +209,45 @@ public struct CiRun: Codable, Hashable, Sendable {
         }
     }
 
+    public enum Source: RawRepresentable, Codable, Hashable, Sendable, ParameterValue {
+        case github
+        case git
+        /// A value the API added after this SDK was generated. Kept rather than
+        /// rejected, so a new server-side value cannot break decoding.
+        case unrecognized(String)
+
+        public init(rawValue: String) {
+            switch rawValue {
+            case "github": self = .github
+            case "git": self = .git
+            default: self = .unrecognized(rawValue)
+            }
+        }
+
+        public var rawValue: String {
+            switch self {
+            case .github: return "github"
+            case .git: return "git"
+            case .unrecognized(let value): return value
+            }
+        }
+
+        /// Every value the spec declares. `unrecognized` is deliberately absent.
+        public static let allKnownCases: [Source] = [
+            .github,
+            .git,
+        ]
+
+        public init(from decoder: any Decoder) throws {
+            self.init(rawValue: try decoder.singleValueContainer().decode(String.self))
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.singleValueContainer()
+            try container.encode(rawValue)
+        }
+    }
+
     public var id: String
     public var repoFullName: String
     /// What started the run. `schedule`: a pipeline's `on.schedule` cron, on the
@@ -229,7 +268,14 @@ public struct CiRun: Codable, Hashable, Sendable {
     public var jobs: [CiJobSummary]?
     public var vcpuSeconds: VcpuSeconds?
     public var memoryGibSeconds: MemoryGibSeconds?
+    /// The commit or pull request on the repository's forge: the same link as
+    /// `sourceUrl`, under the name it had when GitHub was the only one.
     public var githubUrl: String
+    /// Where the repository lives: `github` (reached through the GitHub App) or
+    /// `git` (git.infrawrench.com).
+    public var source: Source?
+    /// The commit or pull request on the repository's forge.
+    public var sourceUrl: String?
     /// The run this one retries: the same repository, commit, branch and event.
     public var retryOfRunId: String?
     /// The newest retry of this run.
@@ -267,6 +313,8 @@ public struct CiRun: Codable, Hashable, Sendable {
         vcpuSeconds: VcpuSeconds? = nil,
         memoryGibSeconds: MemoryGibSeconds? = nil,
         githubUrl: String,
+        source: Source? = nil,
+        sourceUrl: String? = nil,
         retryOfRunId: String? = nil,
         retriedAsRunId: String? = nil,
         noTaskCache: Bool? = nil,
@@ -293,6 +341,8 @@ public struct CiRun: Codable, Hashable, Sendable {
         self.vcpuSeconds = vcpuSeconds
         self.memoryGibSeconds = memoryGibSeconds
         self.githubUrl = githubUrl
+        self.source = source
+        self.sourceUrl = sourceUrl
         self.retryOfRunId = retryOfRunId
         self.retriedAsRunId = retriedAsRunId
         self.noTaskCache = noTaskCache

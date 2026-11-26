@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.126.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.131.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.126.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.131.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -62,18 +62,26 @@ public struct IacResourceStatusResponse: Codable, Hashable, Sendable {
     public var stateLabel: String?
     public var terraformAddress: String?
     public var driftFieldCount: Int
+    /// The Terraform workspaces on git.infrawrench.com whose current state holds
+    /// this resource. Independent of `status`, which is about uploaded state
+    /// documents. A workspace of a private repository is listed only for a caller
+    /// with `git:read` (or more) in the organization. Empty when none matched, or
+    /// none the caller may see.
+    public var managedBy: [IacManagedBy]
 
     public init(
         status: Status? = nil,
         stateId: String? = nil,
         stateLabel: String? = nil,
         terraformAddress: String? = nil,
-        driftFieldCount: Int
+        driftFieldCount: Int,
+        managedBy: [IacManagedBy]
     ) {
         self.status = status
         self.stateId = stateId
         self.stateLabel = stateLabel
         self.terraformAddress = terraformAddress
         self.driftFieldCount = driftFieldCount
+        self.managedBy = managedBy
     }
 }
