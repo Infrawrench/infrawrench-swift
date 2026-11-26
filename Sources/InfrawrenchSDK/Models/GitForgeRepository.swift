@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.133.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.134.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.133.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.134.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -44,7 +44,9 @@ public struct GitForgeRepository: Codable, Hashable, Sendable {
     public var defaultBranch: String
     /// Null until something is pushed.
     public var pushedAt: String?
-    public var openPullRequests: Int
+    /// The repository's open branch pages: its branches under review, and the
+    /// ones forks propose to it.
+    public var openBranches: Int
     public var openIssues: Int
     public var sizeBytes: Double
     /// The latest CI run of the default branch. Null when CI has not run there.
@@ -61,7 +63,7 @@ public struct GitForgeRepository: Codable, Hashable, Sendable {
         isFork: Bool,
         defaultBranch: String,
         pushedAt: String? = nil,
-        openPullRequests: Int,
+        openBranches: Int,
         openIssues: Int,
         sizeBytes: Double,
         ci: Ci? = nil
@@ -76,7 +78,7 @@ public struct GitForgeRepository: Codable, Hashable, Sendable {
         self.isFork = isFork
         self.defaultBranch = defaultBranch
         self.pushedAt = pushedAt
-        self.openPullRequests = openPullRequests
+        self.openBranches = openBranches
         self.openIssues = openIssues
         self.sizeBytes = sizeBytes
         self.ci = ci
