@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.131.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.132.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.131.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.132.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -60,18 +60,23 @@ public struct GitForgeOverview: Codable, Hashable, Sendable {
     public var plan: Plan
     public var limits: GitForgeLimits
     public var usage: GitForgeUsage
+    /// The caller may claim a name on the reserved list: a platform admin, for
+    /// Infrawrench's own organisation.
+    public var reservedNamesAllowed: Bool?
 
     public init(
         forgeUrl: String,
         namespace: GitForgeNamespace? = nil,
         plan: Plan,
         limits: GitForgeLimits,
-        usage: GitForgeUsage
+        usage: GitForgeUsage,
+        reservedNamesAllowed: Bool? = nil
     ) {
         self.forgeUrl = forgeUrl
         self.namespace = namespace
         self.plan = plan
         self.limits = limits
         self.usage = usage
+        self.reservedNamesAllowed = reservedNamesAllowed
     }
 }
