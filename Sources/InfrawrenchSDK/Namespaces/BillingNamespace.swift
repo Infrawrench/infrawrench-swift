@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.136.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.136.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -19,10 +19,13 @@ public final class BillingNamespace: Sendable {
     let transport: ApiTransport
     /// `client.billing.capacity`
     public let capacity: BillingCapacityNamespace
+    /// `client.billing.openSource`
+    public let openSource: BillingOpenSourceNamespace
 
     init(transport: ApiTransport) {
         self.transport = transport
         self.capacity = BillingCapacityNamespace(transport: transport)
+        self.openSource = BillingOpenSourceNamespace(transport: transport)
     }
 
     /// Start a Stripe Checkout session
@@ -175,6 +178,80 @@ public final class BillingCapacityNamespace: Sendable {
                 path: "/api/org/{orgId}/billing/capacity/checkout",
                 pathParameters: ["orgId": orgId?.parameterValue],
                 body: body.map { AnyEncodable($0) }
+            ),
+            options: options
+        )
+    }
+}
+
+/// `client.billing.openSource`
+public final class BillingOpenSourceNamespace: Sendable {
+    /// Shared request plumbing.
+    let transport: ApiTransport
+
+    init(transport: ApiTransport) {
+        self.transport = transport
+    }
+
+    /// Get the organization's open source plan and what qualifies
+    ///
+    /// _Requires permission: `billing:read`._
+    ///
+    /// GET /api/org/{orgId}/billing/open-source
+    ///
+    /// - Parameter orgId: Organization id. Defaults to the `orgId` the client was
+    /// created with.
+    public func get(
+        orgId: String? = nil,
+        options: RequestOptions? = nil
+    ) async throws -> OpenSourceStatus {
+        return try await transport.send(
+            RequestSpec(
+                method: "GET",
+                path: "/api/org/{orgId}/billing/open-source",
+                pathParameters: ["orgId": orgId?.parameterValue]
+            ),
+            options: options
+        )
+    }
+
+    /// Verify a GitHub organization for the open source plan
+    ///
+    /// Checks the GitHub organisation behind one of this organisation's GitHub
+    /// App installations (installing the app on an organisation takes one of its
+    /// owners, which is the proof of control) and grants a complimentary plan
+    /// when one of its public repositories qualifies. A 200 with `granted: false`
+    /// lists what each repository missed. 404 when the installation is not one
+    /// this organisation connected, 400 when it is on a personal account or no
+    /// longer installed, 409 when the GitHub organisation already backs another
+    /// organisation's plan, 503 when GitHub cannot be asked or no GitHub App is
+    /// configured.
+    ///
+    /// _Requires permission: `billing:write`._
+    ///
+    /// POST /api/org/{orgId}/billing/open-source/verify
+    ///
+    /// Raises on 400: Bad request
+    ///
+    /// Raises on 404: Not found
+    ///
+    /// Raises on 409: Conflict
+    ///
+    /// Raises on 503: A backing service this endpoint depends on is not available
+    ///
+    /// - Parameter orgId: Organization id. Defaults to the `orgId` the client was
+    /// created with.
+    public func verify(
+        orgId: String? = nil,
+        body: OpenSourceVerifyRequest,
+        options: RequestOptions? = nil
+    ) async throws -> OpenSourceVerification {
+        return try await transport.send(
+            RequestSpec(
+                method: "POST",
+                path: "/api/org/{orgId}/billing/open-source/verify",
+                pathParameters: ["orgId": orgId?.parameterValue],
+                body: AnyEncodable(body)
             ),
             options: options
         )
