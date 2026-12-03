@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -221,6 +221,7 @@ public struct PrCheckReport: Codable, Hashable, Sendable {
     public var blast: Blast
     public var notes: [String]
     public var truncated: Bool
+    public var crypto: PrCheckCryptoSection?
 
     public init(
         generatedAt: String,
@@ -229,7 +230,8 @@ public struct PrCheckReport: Codable, Hashable, Sendable {
         totals: Totals,
         blast: Blast,
         notes: [String],
-        truncated: Bool
+        truncated: Bool,
+        crypto: PrCheckCryptoSection? = nil
     ) {
         self.generatedAt = generatedAt
         self.files = files
@@ -238,5 +240,6 @@ public struct PrCheckReport: Codable, Hashable, Sendable {
         self.blast = blast
         self.notes = notes
         self.truncated = truncated
+        self.crypto = crypto
     }
 }

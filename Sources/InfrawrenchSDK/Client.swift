@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -126,6 +126,8 @@ public final class APIV1Client: Sendable {
     public let credentialHygiene: CredentialHygieneNamespace
     /// `client.credits`
     public let credits: CreditsNamespace
+    /// `client.crypto`
+    public let crypto: CryptoNamespace
     /// `client.currency`
     public let currency: CurrencyNamespace
     /// `client.customCostSources`
@@ -376,6 +378,7 @@ public final class APIV1Client: Sendable {
         self.costs = CostsNamespace(transport: transport)
         self.credentialHygiene = CredentialHygieneNamespace(transport: transport)
         self.credits = CreditsNamespace(transport: transport)
+        self.crypto = CryptoNamespace(transport: transport)
         self.currency = CurrencyNamespace(transport: transport)
         self.customCostSources = CustomCostSourcesNamespace(transport: transport)
         self.customGraphs = CustomGraphsNamespace(transport: transport)

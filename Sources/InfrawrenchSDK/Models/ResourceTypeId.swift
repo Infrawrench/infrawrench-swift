@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -70,6 +70,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case antiAffinityGroup
     case api
     case apiGateway
+    case apiGatewayDomain
     case apiKey
     case apiToken
     case apmApplication
@@ -116,8 +117,12 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case azureDnsZone
     case azureEventHub
     case azureFirewall
+    case azureFrontDoor
+    case azureFrontDoorDomain
+    case azureFrontDoorEndpoint
     case azureFunctionApp
     case azureKeyVault
+    case azureKeyVaultKey
     case azureLoadBalancer
     case azureLogAnalytics
     case azureManagedIdentity
@@ -179,6 +184,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case build
     case burnAlert
     case byokCredential
+    case caPool
     case cacheRule
     case cachedContent
     case capellaAllowedCidr
@@ -203,6 +209,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case cerebrasModelVersion
     case certificate
     case certificateAuthority
+    case certificateManagerCertificate
     case chApiKey
     case chBackup
     case chClickpipe
@@ -422,6 +429,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case dyno
     case ebsVolume
     case ec2Instance
+    case ec2KeyPair
     case ecrRepository
     case ecsInstance
     case ecsService
@@ -527,6 +535,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case hybridEnvironment
     case hyperdrive
     case iamRole
+    case iamServerCertificate
     case iamUser
     case image
     case incident
@@ -586,6 +595,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case jfrogXrayWatch
     case job
     case jwtTemplate
+    case k8sCertificate
     case k8sCluster
     case k8sConfigmap
     case k8sCronjob
@@ -653,6 +663,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case markerSetting
     case mediaAsset
     case member
+    case memberSshKey
     case memcachedInstance
     case memorystoreMemcached
     case memorystoreRedis
@@ -1058,6 +1069,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case sshKey
     case sshTarget
     case sslCertificate
+    case sslPolicy
     case ssmParameter
     case stack
     case stackOutput
@@ -1127,6 +1139,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case trainingProject
     case transcript
     case transcription
+    case transferServer
     case transformation
     case trigger
     case trustedOrigin
@@ -1180,6 +1193,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
     case vaultPkiRole
     case vaultPolicy
     case vaultToken
+    case vaultTransitKey
     case vcn
     case vectorStore
     case vectorizeIndex
@@ -1309,6 +1323,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "anti-affinity-group": self = .antiAffinityGroup
         case "api": self = .api
         case "api-gateway": self = .apiGateway
+        case "api-gateway-domain": self = .apiGatewayDomain
         case "api-key": self = .apiKey
         case "api-token": self = .apiToken
         case "apm-application": self = .apmApplication
@@ -1355,8 +1370,12 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "azure-dns-zone": self = .azureDnsZone
         case "azure-event-hub": self = .azureEventHub
         case "azure-firewall": self = .azureFirewall
+        case "azure-front-door": self = .azureFrontDoor
+        case "azure-front-door-domain": self = .azureFrontDoorDomain
+        case "azure-front-door-endpoint": self = .azureFrontDoorEndpoint
         case "azure-function-app": self = .azureFunctionApp
         case "azure-key-vault": self = .azureKeyVault
+        case "azure-key-vault-key": self = .azureKeyVaultKey
         case "azure-load-balancer": self = .azureLoadBalancer
         case "azure-log-analytics": self = .azureLogAnalytics
         case "azure-managed-identity": self = .azureManagedIdentity
@@ -1418,6 +1437,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "build": self = .build
         case "burn-alert": self = .burnAlert
         case "byok-credential": self = .byokCredential
+        case "ca-pool": self = .caPool
         case "cache-rule": self = .cacheRule
         case "cached-content": self = .cachedContent
         case "capella-allowed-cidr": self = .capellaAllowedCidr
@@ -1442,6 +1462,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "cerebras-model-version": self = .cerebrasModelVersion
         case "certificate": self = .certificate
         case "certificate-authority": self = .certificateAuthority
+        case "certificate-manager-certificate": self = .certificateManagerCertificate
         case "ch-api-key": self = .chApiKey
         case "ch-backup": self = .chBackup
         case "ch-clickpipe": self = .chClickpipe
@@ -1661,6 +1682,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "dyno": self = .dyno
         case "ebs-volume": self = .ebsVolume
         case "ec2-instance": self = .ec2Instance
+        case "ec2-key-pair": self = .ec2KeyPair
         case "ecr-repository": self = .ecrRepository
         case "ecs-instance": self = .ecsInstance
         case "ecs-service": self = .ecsService
@@ -1766,6 +1788,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "hybrid-environment": self = .hybridEnvironment
         case "hyperdrive": self = .hyperdrive
         case "iam-role": self = .iamRole
+        case "iam-server-certificate": self = .iamServerCertificate
         case "iam-user": self = .iamUser
         case "image": self = .image
         case "incident": self = .incident
@@ -1825,6 +1848,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "jfrog-xray-watch": self = .jfrogXrayWatch
         case "job": self = .job
         case "jwt-template": self = .jwtTemplate
+        case "k8s-certificate": self = .k8sCertificate
         case "k8s-cluster": self = .k8sCluster
         case "k8s-configmap": self = .k8sConfigmap
         case "k8s-cronjob": self = .k8sCronjob
@@ -1892,6 +1916,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "marker-setting": self = .markerSetting
         case "media-asset": self = .mediaAsset
         case "member": self = .member
+        case "member-ssh-key": self = .memberSshKey
         case "memcached-instance": self = .memcachedInstance
         case "memorystore-memcached": self = .memorystoreMemcached
         case "memorystore-redis": self = .memorystoreRedis
@@ -2297,6 +2322,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "ssh-key": self = .sshKey
         case "ssh-target": self = .sshTarget
         case "ssl-certificate": self = .sslCertificate
+        case "ssl-policy": self = .sslPolicy
         case "ssm-parameter": self = .ssmParameter
         case "stack": self = .stack
         case "stack-output": self = .stackOutput
@@ -2366,6 +2392,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "training-project": self = .trainingProject
         case "transcript": self = .transcript
         case "transcription": self = .transcription
+        case "transfer-server": self = .transferServer
         case "transformation": self = .transformation
         case "trigger": self = .trigger
         case "trusted-origin": self = .trustedOrigin
@@ -2419,6 +2446,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case "vault-pki-role": self = .vaultPkiRole
         case "vault-policy": self = .vaultPolicy
         case "vault-token": self = .vaultToken
+        case "vault-transit-key": self = .vaultTransitKey
         case "vcn": self = .vcn
         case "vector-store": self = .vectorStore
         case "vectorize-index": self = .vectorizeIndex
@@ -2548,6 +2576,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .antiAffinityGroup: return "anti-affinity-group"
         case .api: return "api"
         case .apiGateway: return "api-gateway"
+        case .apiGatewayDomain: return "api-gateway-domain"
         case .apiKey: return "api-key"
         case .apiToken: return "api-token"
         case .apmApplication: return "apm-application"
@@ -2594,8 +2623,12 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .azureDnsZone: return "azure-dns-zone"
         case .azureEventHub: return "azure-event-hub"
         case .azureFirewall: return "azure-firewall"
+        case .azureFrontDoor: return "azure-front-door"
+        case .azureFrontDoorDomain: return "azure-front-door-domain"
+        case .azureFrontDoorEndpoint: return "azure-front-door-endpoint"
         case .azureFunctionApp: return "azure-function-app"
         case .azureKeyVault: return "azure-key-vault"
+        case .azureKeyVaultKey: return "azure-key-vault-key"
         case .azureLoadBalancer: return "azure-load-balancer"
         case .azureLogAnalytics: return "azure-log-analytics"
         case .azureManagedIdentity: return "azure-managed-identity"
@@ -2657,6 +2690,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .build: return "build"
         case .burnAlert: return "burn-alert"
         case .byokCredential: return "byok-credential"
+        case .caPool: return "ca-pool"
         case .cacheRule: return "cache-rule"
         case .cachedContent: return "cached-content"
         case .capellaAllowedCidr: return "capella-allowed-cidr"
@@ -2681,6 +2715,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .cerebrasModelVersion: return "cerebras-model-version"
         case .certificate: return "certificate"
         case .certificateAuthority: return "certificate-authority"
+        case .certificateManagerCertificate: return "certificate-manager-certificate"
         case .chApiKey: return "ch-api-key"
         case .chBackup: return "ch-backup"
         case .chClickpipe: return "ch-clickpipe"
@@ -2900,6 +2935,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .dyno: return "dyno"
         case .ebsVolume: return "ebs-volume"
         case .ec2Instance: return "ec2-instance"
+        case .ec2KeyPair: return "ec2-key-pair"
         case .ecrRepository: return "ecr-repository"
         case .ecsInstance: return "ecs-instance"
         case .ecsService: return "ecs-service"
@@ -3005,6 +3041,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .hybridEnvironment: return "hybrid-environment"
         case .hyperdrive: return "hyperdrive"
         case .iamRole: return "iam-role"
+        case .iamServerCertificate: return "iam-server-certificate"
         case .iamUser: return "iam-user"
         case .image: return "image"
         case .incident: return "incident"
@@ -3064,6 +3101,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .jfrogXrayWatch: return "jfrog-xray-watch"
         case .job: return "job"
         case .jwtTemplate: return "jwt-template"
+        case .k8sCertificate: return "k8s-certificate"
         case .k8sCluster: return "k8s-cluster"
         case .k8sConfigmap: return "k8s-configmap"
         case .k8sCronjob: return "k8s-cronjob"
@@ -3131,6 +3169,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .markerSetting: return "marker-setting"
         case .mediaAsset: return "media-asset"
         case .member: return "member"
+        case .memberSshKey: return "member-ssh-key"
         case .memcachedInstance: return "memcached-instance"
         case .memorystoreMemcached: return "memorystore-memcached"
         case .memorystoreRedis: return "memorystore-redis"
@@ -3536,6 +3575,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .sshKey: return "ssh-key"
         case .sshTarget: return "ssh-target"
         case .sslCertificate: return "ssl-certificate"
+        case .sslPolicy: return "ssl-policy"
         case .ssmParameter: return "ssm-parameter"
         case .stack: return "stack"
         case .stackOutput: return "stack-output"
@@ -3605,6 +3645,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .trainingProject: return "training-project"
         case .transcript: return "transcript"
         case .transcription: return "transcription"
+        case .transferServer: return "transfer-server"
         case .transformation: return "transformation"
         case .trigger: return "trigger"
         case .trustedOrigin: return "trusted-origin"
@@ -3658,6 +3699,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         case .vaultPkiRole: return "vault-pki-role"
         case .vaultPolicy: return "vault-policy"
         case .vaultToken: return "vault-token"
+        case .vaultTransitKey: return "vault-transit-key"
         case .vcn: return "vcn"
         case .vectorStore: return "vector-store"
         case .vectorizeIndex: return "vectorize-index"
@@ -3787,6 +3829,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .antiAffinityGroup,
         .api,
         .apiGateway,
+        .apiGatewayDomain,
         .apiKey,
         .apiToken,
         .apmApplication,
@@ -3833,8 +3876,12 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .azureDnsZone,
         .azureEventHub,
         .azureFirewall,
+        .azureFrontDoor,
+        .azureFrontDoorDomain,
+        .azureFrontDoorEndpoint,
         .azureFunctionApp,
         .azureKeyVault,
+        .azureKeyVaultKey,
         .azureLoadBalancer,
         .azureLogAnalytics,
         .azureManagedIdentity,
@@ -3896,6 +3943,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .build,
         .burnAlert,
         .byokCredential,
+        .caPool,
         .cacheRule,
         .cachedContent,
         .capellaAllowedCidr,
@@ -3920,6 +3968,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .cerebrasModelVersion,
         .certificate,
         .certificateAuthority,
+        .certificateManagerCertificate,
         .chApiKey,
         .chBackup,
         .chClickpipe,
@@ -4139,6 +4188,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .dyno,
         .ebsVolume,
         .ec2Instance,
+        .ec2KeyPair,
         .ecrRepository,
         .ecsInstance,
         .ecsService,
@@ -4244,6 +4294,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .hybridEnvironment,
         .hyperdrive,
         .iamRole,
+        .iamServerCertificate,
         .iamUser,
         .image,
         .incident,
@@ -4303,6 +4354,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .jfrogXrayWatch,
         .job,
         .jwtTemplate,
+        .k8sCertificate,
         .k8sCluster,
         .k8sConfigmap,
         .k8sCronjob,
@@ -4370,6 +4422,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .markerSetting,
         .mediaAsset,
         .member,
+        .memberSshKey,
         .memcachedInstance,
         .memorystoreMemcached,
         .memorystoreRedis,
@@ -4775,6 +4828,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .sshKey,
         .sshTarget,
         .sslCertificate,
+        .sslPolicy,
         .ssmParameter,
         .stack,
         .stackOutput,
@@ -4844,6 +4898,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .trainingProject,
         .transcript,
         .transcription,
+        .transferServer,
         .transformation,
         .trigger,
         .trustedOrigin,
@@ -4897,6 +4952,7 @@ public enum ResourceTypeId: RawRepresentable, Codable, Hashable, Sendable, Param
         .vaultPkiRole,
         .vaultPolicy,
         .vaultToken,
+        .vaultTransitKey,
         .vcn,
         .vectorStore,
         .vectorizeIndex,

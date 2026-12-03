@@ -1,8 +1,8 @@
 /*
- * InfrawrenchSDK v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * InfrawrenchSDK v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -31,6 +31,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
         case changes
         case expiring
         case posture
+        case crypto
         case vulnerabilities
         case compliance
         case accessReview
@@ -86,6 +87,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
             case "changes": self = .changes
             case "expiring": self = .expiring
             case "posture": self = .posture
+            case "crypto": self = .crypto
             case "vulnerabilities": self = .vulnerabilities
             case "compliance": self = .compliance
             case "access-review": self = .accessReview
@@ -141,6 +143,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
             case .changes: return "changes"
             case .expiring: return "expiring"
             case .posture: return "posture"
+            case .crypto: return "crypto"
             case .vulnerabilities: return "vulnerabilities"
             case .compliance: return "compliance"
             case .accessReview: return "access-review"
@@ -196,6 +199,7 @@ public struct TabTarget: Codable, Hashable, Sendable {
             .changes,
             .expiring,
             .posture,
+            .crypto,
             .vulnerabilities,
             .compliance,
             .accessReview,
